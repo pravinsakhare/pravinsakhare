@@ -6,7 +6,7 @@
 
 I build, deploy, monitor, and troubleshoot cloud-native infrastructure.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-pravinsakhare.in-111827?style=for-the-badge&logo=google-chrome&logoColor=white)](https://pravinsakhare.in)
+[![Portfolio](https://img.shields.io/badge/Portfolio-pravinsakhare.in-111827?style=for-the-badge&logo=google-chrome&logoColor=white)](https://gzzmonk.space)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/pravin-sakhare-260720251)
 [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/pravinsakhare)
 [![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:pravinsakhare592@gmail.com)
