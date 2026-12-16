@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Pravin Sakhare — Cloud Operations, DevOps, SRE. Animated on-call incident: a pod fails, gets acknowledged, debugged and resolved.">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace; }
+    .sans { font-family: "Segoe UI", Ubuntu, "Helvetica Neue", Helvetica, Arial, "DejaVu Sans", sans-serif; }
+
+    /* 12-second incident loop */
+    @keyframes podfail { 0%,20%{opacity:0} 21%{opacity:1} 25%{opacity:.25} 29%{opacity:1} 33%{opacity:.25} 37%{opacity:1} 41%{opacity:.25} 45%{opacity:1} 49%{opacity:.25} 53%{opacity:1} 58%{opacity:1} 60%,100%{opacity:0} }
+    @keyframes ring    { 0%,20%{opacity:0; transform:scale(1)} 21%{opacity:.9; transform:scale(1)} 30%{opacity:0; transform:scale(2.6)} 31%{opacity:.9; transform:scale(1)} 40%{opacity:0; transform:scale(2.6)} 41%{opacity:.9; transform:scale(1)} 50%{opacity:0; transform:scale(2.6)} 100%{opacity:0} }
+    @keyframes l1 { 0%,21%{opacity:0; transform:translateX(-14px)} 23%,92%{opacity:1; transform:translateX(0)} 96%,100%{opacity:0} }
+    @keyframes l2 { 0%,33%{opacity:0; transform:translateX(-14px)} 35%,92%{opacity:1; transform:translateX(0)} 96%,100%{opacity:0} }
+    @keyframes l3 { 0%,45%{opacity:0; transform:translateX(-14px)} 47%,92%{opacity:1; transform:translateX(0)} 96%,100%{opacity:0} }
+    @keyframes l4 { 0%,59%{opacity:0; transform:translateX(-14px)} 61%,92%{opacity:1; transform:translateX(0)} 96%,100%{opacity:0} }
+    @keyframes healthy  { 0%,20%{opacity:1} 21%,58%{opacity:0} 60%,100%{opacity:1} }
+    @keyframes degraded { 0%,20%{opacity:0} 21%,58%{opacity:1} 60%,100%{opacity:0} }
+    @keyframes ecg { 0%,20%{stroke:#22c55e} 22%,57%{stroke:#ef4444} 60%,100%{stroke:#22c55e} }
+    @keyframes ecgglow { 0%,20%{stroke:#22c55e} 22%,57%{stroke:#ef4444} 60%,100%{stroke:#22c55e} }
+    @keyframes scroll { from{transform:translateX(0)} to{transform:translateX(-300px)} }
+    @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+    @keyframes breathe { 0%,100%{opacity:.85} 50%{opacity:1} }
+    @keyframes shimmer { from{transform:translateX(-700px)} to{transform:translateX(700px)} }
+    @keyframes alertbar { 0%,20%{opacity:0} 21%,58%{opacity:1} 60%,100%{opacity:0} }
+
+    .pod      { animation: breathe 3s ease-in-out infinite; }
+    .podbad   { animation: podfail 12s linear infinite; }
+    .ring     { animation: ring 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .l1 { animation: l1 12s ease-out infinite; }
+    .l2 { animation: l2 12s ease-out infinite; }
+    .l3 { animation: l3 12s ease-out infinite; }
+    .l4 { animation: l4 12s ease-out infinite; }
+    .healthy  { animation: healthy 12s steps(1,end) infinite; }
+    .degraded { animation: degraded 12s steps(1,end) infinite; }
+    .ecg      { animation: ecg 12s linear infinite; }
+    .ecgglow  { animation: ecgglow 12s linear infinite; }
+    .scroll   { animation: scroll 3s linear infinite; }
+    .cursor   { animation: blink 1s steps(1,end) infinite; }
+    .live     { animation: pulse 1.6s ease-in-out infinite; }
+    .shine    { animation: shimmer 6s ease-in-out infinite; }
+    .alertbar { animation: alertbar 12s steps(1,end) infinite; }
+  </style>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b16"/>
+      <stop offset="1" stop-color="#0d1424"/>
+    </linearGradient>
+    <linearGradient id="name" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00e5ff"/>
+      <stop offset=".55" stop-color="#4f8cff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".25" cy=".45" r=".45">
+      <stop offset="0" stop-color="#00e5ff" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#18233a" stroke-width="1"/>
+    </pattern>
+    <clipPath id="win"><rect x="1" y="1" width="1198" height="358" rx="16"/></clipPath>
+    <clipPath id="ecgclip"><rect x="0" y="300" width="1200" height="60"/></clipPath>
+    <clipPath id="nameclip">
+      <text x="56" y="168" class="sans" font-size="58" font-weight="800" letter-spacing="1.5">PRAVIN SAKHARE</text>
+    </clipPath>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#win)">
+    <!-- background -->
+    <rect width="1200" height="360" fill="url(#bg)"/>
+    <rect width="1200" height="360" fill="url(#grid)" opacity=".55"/>
+    <rect width="1200" height="360" fill="url(#glow)"/>
+
+    <!-- red wash during incident -->
+    <rect class="alertbar" width="1200" height="4" y="38" fill="#ef4444"/>
+
+    <!-- window chrome -->
+    <rect width="1200" height="38" fill="#0a0f1c"/>
+    <line x1="0" y1="38" x2="1200" y2="38" stroke="#1d2840"/>
+    <circle cx="24" cy="19" r="6" fill="#ff5f57"/>
+    <circle cx="44" cy="19" r="6" fill="#febc2e"/>
+    <circle cx="64" cy="19" r="6" fill="#28c840"/>
+    <text x="600" y="24" text-anchor="middle" class="mono" font-size="13" fill="#6b7a99">pravin@prod-ap-south-1: ~/on-call — zsh</text>
+
+    <!-- ============ LEFT: identity ============ -->
+    <g>
+      <circle class="live" cx="64" cy="88" r="5" fill="#22c55e"/>
+      <text x="78" y="93" class="mono" font-size="14" fill="#22c55e" letter-spacing="2">ON-CALL READY · OPEN TO WORK</text>
+
+      <text x="56" y="168" class="sans" font-size="58" font-weight="800" letter-spacing="1.5" fill="url(#name)">PRAVIN SAKHARE</text>
+      <g clip-path="url(#nameclip)">
+        <rect class="shine" x="0" y="110" width="260" height="70" fill="url(#shine)"/>
+      </g>
+
+      <text x="58" y="208" class="sans" font-size="23" fill="#d6deeb">Cloud Operations  ·  DevOps  ·  SRE</text>
+
+      <text x="58" y="246" class="mono" font-size="17" fill="#7ee787">&gt;<tspan fill="#c9d1d9"> I keep production boring.</tspan></text>
+      <rect class="cursor" x="338" y="232" width="10" height="18" fill="#00e5ff"/>
+
+      <!-- metric chips -->
+      <g class="mono" font-size="13">
+        <rect x="56" y="266" width="148" height="28" rx="14" fill="#0f1b30" stroke="#1f3a5c"/>
+        <text x="130" y="285" text-anchor="middle" fill="#9fdcff">70–80 tickets/mo</text>
+        <rect x="214" y="266" width="150" height="28" rx="14" fill="#0f1b30" stroke="#1f3a5c"/>
+        <text x="289" y="285" text-anchor="middle" fill="#9fdcff">&lt;10 min response</text>
+        <rect x="374" y="266" width="124" height="28" rx="14" fill="#0f1b30" stroke="#1f3a5c"/>
+        <text x="436" y="285" text-anchor="middle" fill="#9fdcff">99.7% uptime</text>
+      </g>
+    </g>
+
+    <!-- ============ RIGHT: live cluster panel ============ -->
+    <g transform="translate(660,62)">
+      <rect width="500" height="228" rx="12" fill="#0a1222" stroke="#1d2a44"/>
+      <text x="18" y="28" class="mono" font-size="13" fill="#6b7a99">cluster/prod · pods by region</text>
+      <g class="mono" font-size="12" font-weight="700">
+        <g class="healthy">
+          <rect x="374" y="13" width="110" height="22" rx="11" fill="#0f2a1a" stroke="#1f6b3a"/>
+          <text x="429" y="28" text-anchor="middle" fill="#22c55e">● HEALTHY</text>
+        </g>
+        <g class="degraded">
+          <rect x="374" y="13" width="110" height="22" rx="11" fill="#2a0f12" stroke="#7a1f27"/>
+          <text x="429" y="28" text-anchor="middle" fill="#ef4444">● DEGRADED</text>
+        </g>
+      </g>
+
+      <!-- region rows -->
+      <g class="mono" font-size="12" fill="#8b9bb8">
+        <text x="18" y="66">ap-south-1</text>
+        <text x="18" y="94">us-east-1</text>
+        <text x="18" y="122">eu-west-1</text>
+      </g>
+      <g fill="#16a34a">
+        <!-- ap-south-1 -->
+        <rect class="pod" x="110" y="54" width="16" height="16" rx="3"/>
+        <rect class="pod" x="132" y="54" width="16" height="16" rx="3" style="animation-delay:-.3s"/>
+        <rect class="pod" x="154" y="54" width="16" height="16" rx="3" style="animation-delay:-.6s"/>
+        <rect class="pod" x="176" y="54" width="16" height="16" rx="3" style="animation-delay:-.9s"/>
+        <rect class="pod" x="198" y="54" width="16" height="16" rx="3" style="animation-delay:-1.2s"/>
+        <rect class="pod" x="220" y="54" width="16" height="16" rx="3" style="animation-delay:-1.5s"/>
+        <rect class="pod" x="242" y="54" width="16" height="16" rx="3" style="animation-delay:-1.8s"/>
+        <rect class="pod" x="264" y="54" width="16" height="16" rx="3" style="animation-delay:-2.1s"/>
+        <rect class="pod" x="286" y="54" width="16" height="16" rx="3" style="animation-delay:-2.4s"/>
+        <rect class="pod" x="308" y="54" width="16" height="16" rx="3" style="animation-delay:-2.7s"/>
+        <rect class="pod" x="330" y="54" width="16" height="16" rx="3" style="animation-delay:-.4s"/>
+        <rect class="pod" x="352" y="54" width="16" height="16" rx="3" style="animation-delay:-.8s"/>
+        <!-- us-east-1 -->
+        <rect class="pod" x="110" y="82" width="16" height="16" rx="3" style="animation-delay:-.5s"/>
+        <rect class="pod" x="132" y="82" width="16" height="16" rx="3" style="animation-delay:-1s"/>
+        <rect class="pod" x="154" y="82" width="16" height="16" rx="3" style="animation-delay:-1.5s"/>
+        <rect class="pod" x="176" y="82" width="16" height="16" rx="3" style="animation-delay:-2s"/>
+        <rect class="pod" x="198" y="82" width="16" height="16" rx="3" style="animation-delay:-2.5s"/>
+        <rect class="pod" x="220" y="82" width="16" height="16" rx="3" style="animation-delay:-.2s"/>
+        <rect class="pod" x="242" y="82" width="16" height="16" rx="3" style="animation-delay:-.7s"/>
+        <rect class="pod" x="264" y="82" width="16" height="16" rx="3" style="animation-delay:-1.2s"/>
+        <rect class="pod" x="286" y="82" width="16" height="16" rx="3" style="animation-delay:-1.7s"/>
+        <rect class="pod" x="308" y="82" width="16" height="16" rx="3" style="animation-delay:-2.2s"/>
+        <!-- eu-west-1 -->
+        <rect class="pod" x="110" y="110" width="16" height="16" rx="3" style="animation-delay:-.9s"/>
+        <rect class="pod" x="132" y="110" width="16" height="16" rx="3" style="animation-delay:-1.4s"/>
+        <rect class="pod" x="154" y="110" width="16" height="16" rx="3" style="animation-delay:-1.9s"/>
+        <rect class="pod" x="176" y="110" width="16" height="16" rx="3" style="animation-delay:-2.4s"/>
+        <rect class="pod" x="198" y="110" width="16" height="16" rx="3" style="animation-delay:-.1s"/>
+        <rect class="pod" x="220" y="110" width="16" height="16" rx="3" style="animation-delay:-.6s"/>
+        <rect class="pod" x="242" y="110" width="16" height="16" rx="3" style="animation-delay:-1.1s"/>
+        <rect class="pod" x="264" y="110" width="16" height="16" rx="3" style="animation-delay:-1.6s"/>
+      </g>
+      <!-- the pod that fails -->
+      <rect class="ring" x="242" y="54" width="16" height="16" rx="3" fill="none" stroke="#ef4444" stroke-width="2"/>
+      <rect class="podbad" x="242" y="54" width="16" height="16" rx="3" fill="#ef4444"/>
+
+      <line x1="18" y1="138" x2="482" y2="138" stroke="#1d2a44"/>
+
+      <!-- incident event log -->
+      <g class="mono" font-size="13">
+        <g class="l1"><text x="18" y="160"><tspan fill="#ef4444" font-weight="700">[P1]  </tspan><tspan fill="#c9d1d9">FIRING  pod/api-7f9c  CrashLoopBackOff</tspan></text></g>
+        <g class="l2"><text x="18" y="179"><tspan fill="#f5a524" font-weight="700">[ACK] </tspan><tspan fill="#c9d1d9">acknowledged by pravin in 00:04:12</tspan></text></g>
+        <g class="l3"><text x="18" y="198"><tspan fill="#4f8cff" font-weight="700">[DBG] </tspan><tspan fill="#c9d1d9">kubectl logs → root cause found</tspan></text></g>
+        <g class="l4"><text x="18" y="217"><tspan fill="#22c55e" font-weight="700">[OK]  </tspan><tspan fill="#c9d1d9">RESOLVED · RCA filed · back to boring</tspan></text></g>
+      </g>
+    </g>
+
+    <!-- ============ BOTTOM: heartbeat ============ -->
+    <g clip-path="url(#ecgclip)">
+      <line x1="0" y1="330" x2="1200" y2="330" stroke="#122036"/>
+      <g class="scroll">
+        <path class="ecgglow" filter="url(#soft)" opacity=".6" fill="none" stroke-width="4"
+          d="M0 330 H120 L135 330 L145 312 L155 348 L165 300 L178 345 L188 330 H300 H420 L435 330 L445 312 L455 348 L465 300 L478 345 L488 330 H600 H720 L735 330 L745 312 L755 348 L765 300 L778 345 L788 330 H900 H1020 L1035 330 L1045 312 L1055 348 L1065 300 L1078 345 L1088 330 H1200 H1320 L1335 330 L1345 312 L1355 348 L1365 300 L1378 345 L1388 330 H1500"/>
+        <path class="ecg" fill="none" stroke-width="2" stroke-linejoin="round"
+          d="M0 330 H120 L135 330 L145 312 L155 348 L165 300 L178 345 L188 330 H300 H420 L435 330 L445 312 L455 348 L465 300 L478 345 L488 330 H600 H720 L735 330 L745 312 L755 348 L765 300 L778 345 L788 330 H900 H1020 L1035 330 L1045 312 L1055 348 L1065 300 L1078 345 L1088 330 H1200 H1320 L1335 330 L1345 312 L1355 348 L1365 300 L1378 345 L1388 330 H1500"/>
+      </g>
+    </g>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="358" rx="16" fill="none" stroke="#1f2d4a" stroke-width="2"/>
+</svg>

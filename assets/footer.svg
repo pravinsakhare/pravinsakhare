@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="140" viewBox="0 0 1200 140" role="img" aria-label="pravin@prod:~$ exit — connection to production closed. Learn. Build. Deploy. Troubleshoot. Repeat.">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace; }
+    @keyframes type1 { 0%{width:0} 18%,100%{width:230px} }
+    @keyframes show2 { 0%,24%{opacity:0} 28%,100%{opacity:1} }
+    @keyframes show3 { 0%,40%{opacity:0} 46%,100%{opacity:1} }
+    @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+    @keyframes flat  { 0%,46%{stroke-dashoffset:1200} 70%,100%{stroke-dashoffset:0} }
+    .t1 { animation: type1 8s steps(20,end) infinite; }
+    .s2 { animation: show2 8s ease-out infinite; }
+    .s3 { animation: show3 8s ease-out infinite; }
+    .cur { animation: blink 1s steps(1,end) infinite; }
+    .flat { stroke-dasharray: 1200; animation: flat 8s ease-out infinite; }
+  </style>
+  <defs>
+    <clipPath id="c"><rect x="1" y="1" width="1198" height="138" rx="14"/></clipPath>
+    <clipPath id="tc"><rect class="t1" x="40" y="20" height="30" width="0"/></clipPath>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#00e5ff"/><stop offset=".55" stop-color="#4f8cff"/><stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="1200" height="140" fill="#070b16"/>
+    <g class="mono">
+      <g clip-path="url(#tc)">
+        <text x="40" y="42" font-size="17"><tspan fill="#7ee787">pravin@prod</tspan><tspan fill="#c9d1d9">:</tspan><tspan fill="#4f8cff">~</tspan><tspan fill="#c9d1d9">$ exit</tspan></text>
+      </g>
+      <text class="s2" x="40" y="70" font-size="15" fill="#8b9bb8">Connection to production closed. Thanks for stopping by 👋</text>
+      <text class="s3" x="40" y="104" font-size="20" font-weight="700" fill="url(#g)" letter-spacing="1">Learn. Build. Deploy. Troubleshoot. Repeat.</text>
+      <g class="s3"><rect class="cur" x="600" y="88" width="11" height="20" fill="#00e5ff"/></g>
+    </g>
+    <line class="flat" x1="0" y1="132" x2="1200" y2="132" stroke="#22c55e" stroke-width="2" opacity=".7"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="138" rx="14" fill="none" stroke="#1f2d4a" stroke-width="2"/>
+</svg>
